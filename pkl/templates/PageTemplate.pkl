@@ -11,6 +11,7 @@ output {
     <html lang="en">
     <head>
       <meta charset="utf-8">
+      <!-- <base href="/\(SiteMeta.baseURL)/"> -->
       <title>\(title)</title>
       <link rel="stylesheet" href="\(stylesheet)">
     </head>
