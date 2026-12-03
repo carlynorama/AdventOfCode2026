@@ -1,3 +1,6 @@
 import "ProjectMeta.pkl"
 publicFolder = "\(ProjectMeta.projectFolder)/docs"
 stylesFolder = "/css"
+
+//TODO: Build in CI env var. 
+baseURL = "/AdventOfCode2026" 

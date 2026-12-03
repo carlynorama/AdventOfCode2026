@@ -2,7 +2,7 @@ module PageTemplate
 import ".../SiteMeta.pkl"
 
 title: String
-stylesheet: String = "\(SiteMeta.stylesFolder)/main.css"
+stylesheet: String = "\(SiteMeta.baseURL)\(SiteMeta.stylesFolder)/main.css"
 body: String
 
 output {
