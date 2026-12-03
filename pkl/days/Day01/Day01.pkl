@@ -1,7 +1,7 @@
-import ".../aoc_config/AOCDay.pkl"
+amends ".../aoc_config/AOCDay.pkl"
 
-meta: AOCDay.AOCDayMeta = new { 
-      number = 1
-      title = "Dusty Shed"
+meta {
+    number = 1
+    title = "Dusty Shed"   
 }
 

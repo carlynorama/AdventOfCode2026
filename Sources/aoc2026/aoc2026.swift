@@ -7,5 +7,6 @@ import aocBaseLib
 struct AdventOfCode2026_Public {
     static func main() async throws {
        try await BaseLib.hello()
+       try await BaseLib.getTheList()
     }
 }

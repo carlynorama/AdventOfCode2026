@@ -1,6 +1,6 @@
-import ".../aoc_config/AOCDay.pkl"
+amends ".../aoc_config/AOCDay.pkl"
 
-meta: AOCDay.AOCDayMeta = new { 
+meta { 
       number = 2
       title = "Fulminating Farmland"
 }

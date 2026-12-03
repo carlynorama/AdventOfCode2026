@@ -8,3 +8,4 @@ open class AOCDayMeta {
     url: String = "\(AOCYear.year_url)day/\(number)"
 }
 
+meta:AOCDayMeta
