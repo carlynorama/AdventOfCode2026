@@ -1,0 +1,10 @@
+import "AOCYear.pkl"
+
+typealias DayNum = Int(isBetween(0, AOCYear.last_day))
+
+open class AOCDayMeta {
+    number: DayNum
+    title: String
+    url: String = "\(AOCYear.year_url)day/\(number)"
+}
+

@@ -1,0 +1,14 @@
+import ".../aoc_config/AOCDay.pkl" as Day
+import ".../aoc_config/AOCYear.pkl" as Year
+import* "**/Day*.pkl" as dayModules
+
+
+days: List<Day.AOCDayMeta> = dayModules
+    //postModules is a Mapping, so .toMap() converts it to a Map
+   .toMap()
+   //.values gives a List<Module>.
+   .values
+   //.map((m) -> m.post) pulls the post property out of each module.
+   .map((m) -> m.meta)
+   //newest first
+   .sortBy((d) -> d.number).reverse()
