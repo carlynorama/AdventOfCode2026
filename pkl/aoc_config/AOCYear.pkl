@@ -3,10 +3,10 @@ module AOCYear
 // typealias ServiceName = String(matches(Regex(#"^[a-z][a-z0-9-]*$"#)))
 // typealias Environment = "dev"|"staging"|"prod"
  
-hidden base_url = "https://adventofcode.com/"
+hidden base_url = "https://adventofcode.com"
 year = 2026
 last_day = 12
-year_url = "\(base_url)\(year)/"
+year_url = "\(base_url)/\(year)"
 
 
 

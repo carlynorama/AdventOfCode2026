@@ -1,0 +1,22 @@
+import ".../aoc_config/AOCDay.pkl" as Day
+import ".../aoc_config/AOCYear.pkl" as Year
+import* "**/Day*.pkl" as dayModules
+
+// index.pkl
+// birds = import*("birds/*.pkl")
+// index.pkl
+// birds = new Mapping {
+//   ["birds/pigeon.pkl"] = import("birds/pigeon.pkl")
+//   ["birds/parrot.pkl"] = import("birds/parrot.pkl")
+//   ["birds/falcon.pkl"] = import("birds/falcon.pkl")
+// }
+
+daysMeta: List<Day.AOCDayMeta> = dayModules
+    //converts "Mapping" dayModules to a "Map"
+   .toMap()
+   //.make List<Module> from the values (vs keys)
+   .values
+   //pull "meta" parameter only from module def
+   .map((dayModule) -> dayModule.meta)
+   //newest first
+   .sortBy((d) -> d.number).reverse()

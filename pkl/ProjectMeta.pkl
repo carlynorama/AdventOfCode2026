@@ -1,0 +1,8 @@
+user = read("env:USER")
+projectFolder = "/Users/\(user)/Developer/AdventOfCode/AdventOfCode2026_Public"
+
+
+
+
+//for left padding numbers so they are all 2 digits.
+function pad(n: Int): String = n.toString().padStart(2, "0")

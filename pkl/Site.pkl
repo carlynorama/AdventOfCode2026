@@ -1,0 +1,13 @@
+import "pages/index.pkl" as index
+import "pages/about.pkl" as about
+
+//pkl eval -m "$(pkl eval -x publicFolder SiteMeta.pkl)" Site.pkl
+
+output {
+  files {
+    //imports PageTemplate.pkl
+    ["index.html"] { text = index.indexPage.output.text }
+    //amends PageTemplate.pkl
+    ["about.html"] { text = about.output.text }
+  }
+}

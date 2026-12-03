@@ -7,7 +7,7 @@ let package = Package(
     name: "AdventOfCode2026_Public",
     platforms: [.macOS(.v26)],
     products: [
-        .library(name: "aocBaseLib", targets: ["aocBaseLib"])
+        .library(name: "AocBaseLib", targets: ["AocBaseLib"])
     ],
     dependencies: [
         //.package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.2.0"),
@@ -17,7 +17,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "aocBaseLib",
+            name: "AocBaseLib",
             dependencies: [
                 //.product(name: "Markdown", package: "swift-markdown"),
                 .product(name: "PklSwift", package: "pkl-swift"),
@@ -27,7 +27,7 @@ let package = Package(
         .executableTarget(
             name: "aoc2026",
             dependencies: [
-                "aocBaseLib",
+                "AocBaseLib",
             ],
             // swiftSettings: [
             //     .enableUpcomingFeature("ApproachableConcurrency"),
@@ -35,7 +35,7 @@ let package = Package(
         ),
         .testTarget(
             name: "aoc2026Tests",
-            dependencies: ["aocBaseLib"],
+            dependencies: ["AocBaseLib"],
             // swiftSettings: [
             //     .enableUpcomingFeature("ApproachableConcurrency"),
             // ],

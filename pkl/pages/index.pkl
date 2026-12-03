@@ -1,0 +1,10 @@
+import ".../templates/PageTemplate.pkl"
+
+indexPage: PageTemplate = new {
+    title = "Advent of Code 2026 | Index"
+    body = """
+    <H1> Advent of Code 2026 </H1>
+    <p> Entertaining myself by using pkl-lang to create a SSG based on the code repo.</p>
+    <p> This is "hello world."</p>
+    """
+}

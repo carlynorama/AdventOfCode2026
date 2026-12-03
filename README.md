@@ -1,3 +1,9 @@
+# Advent of Code 2026
+
+
+## Whats going on
+
+Using a SSG built with pkl to push the code examples to a documentation site. 
 
 ## Install pkl
 

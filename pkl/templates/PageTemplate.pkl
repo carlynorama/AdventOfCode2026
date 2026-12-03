@@ -1,0 +1,22 @@
+module PageTemplate
+import ".../SiteMeta.pkl"
+
+title: String
+stylesheet: String = "\(SiteMeta.stylesFolder)/main.css"
+body: String
+
+output {
+  text = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <title>\(title)</title>
+      <link rel="stylesheet" href="\(stylesheet)">
+    </head>
+    <body>
+    \(body)
+    </body>
+    </html>
+    """
+}

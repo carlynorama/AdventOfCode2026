@@ -1,0 +1,3 @@
+import "ProjectMeta.pkl"
+publicFolder = "\(ProjectMeta.projectFolder)/docs"
+stylesFolder = "/css"

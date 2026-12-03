@@ -1,11 +1,25 @@
+open module AOCDay
 import "AOCYear.pkl"
+import ".../ProjectMeta.pkl"
 
 typealias DayNum = Int(isBetween(0, AOCYear.last_day))
 
 open class AOCDayMeta {
     number: DayNum
     title: String
-    url: String = "\(AOCYear.year_url)day/\(number)"
+    url: String = "\(AOCYear.year_url)/day/\(number)"
 }
 
 meta:AOCDayMeta
+
+code {
+   location = "\(ProjectMeta.projectFolder)/Sources/aoc2026/Days/Day\(ProjectMeta.pad(meta.number)).swift"
+   wholeFile = read("\(location)").text
+}
+
+status {
+    partOneStarted = false
+    partOneFinished = false
+    partTwoStarted = false
+    partTwoFinished = false
+}
