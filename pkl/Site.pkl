@@ -1,7 +1,8 @@
 import "pages/index.pkl" as index
 import "pages/about.pkl" as about
 
-//pkl eval -m "$(pkl eval -x publicFolder SiteMeta.pkl)" Site.pkl
+import* "days/**/Day*.pkl" as days
+import "templates/DayPageTemplate.pkl" as dayTemplate
 
 output {
   files {
@@ -9,5 +10,14 @@ output {
     ["index.html"] { text = index.indexPage.output.text }
     //amends PageTemplate.pkl
     ["about.html"] { text = about.output.text }
+
+    for (path, day in days) {
+      //[path.replaceLast(".pkl", "/index.html")] //turns file name into directory
+      //everything after the last / because index.html  
+      //#"[^/]+$"# would work with this call. 
+      [path.replaceLast(Regex(#"[^\/]+$"#), "index.html")]  {
+        text = dayTemplate.render(day)
+      }
+    }
   }
 }

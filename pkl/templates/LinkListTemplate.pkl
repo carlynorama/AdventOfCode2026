@@ -1,0 +1,20 @@
+module LinkListTemplate
+
+
+class Link {
+  text: String
+  url: String
+}
+
+local function listItem(link: Link, currentUrl: String?): String =
+  if (currentUrl != null && e.url == currentUrl)
+    "<li><strong>\(link.text)</strong></li>"
+  else
+    "<li><a href=\"\(link.url)\">\(link.text)</a></li>"
+
+
+function render(list: List<Link>, currentUrl: String?): String = """
+  <ul>
+      \(list.map((item) -> listItem(item, currentUrl)).join("\n    "))
+  </ul>
+  """

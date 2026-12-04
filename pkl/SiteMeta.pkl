@@ -4,3 +4,9 @@ stylesFolder = "/css"
 
 //TODO: Build in CI env var. 
 baseURL = "/AdventOfCode2026" 
+
+
+function fileNameToFolderURL(path: String): String = path.replaceLast(".pkl", "/")
+function fileNameToWithIndexURL(path: String): String = path.replaceLast(".pkl", "/index.html")
+function dropFileNameURL(path: String): String = path.replaceLast(Regex(#"[^\/]+$"#), "")
+function dropFileNameForIndexURL(path: String): String = path.replaceLast(Regex(#"[^\/]+$"#), "index.html")

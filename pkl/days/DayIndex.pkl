@@ -1,6 +1,33 @@
+import ".../SiteMeta.pkl"
 import ".../aoc_config/AOCDay.pkl" as Day
 import ".../aoc_config/AOCYear.pkl" as Year
-import* "**/Day*.pkl" as dayModules
+// import* "**/Day*.pkl" as dayModules
+
+import ".../templates/DayPageTemplate.pkl" as dayTemplate
+
+//IF MOVE FILE MUST UPDATE.
+import* "**/Day*.pkl" as days
+
+
+import ".../templates/LinkListTemplate.pkl" as linkListTemplate
+
+
+daysList: List<linkListTemplate.Link> =
+  new Listing<linkListTemplate.Link> {
+    for (path, day in days) {
+      new { 
+        text = "Day \(day.meta.number): \(day.meta.title)"; 
+        url = "\(SiteMeta.baseURL)/days/\(SiteMeta.dropFileNameURL(path))"
+      }
+    }
+  }.toList().sortBy((link) -> link.text)
+
+  forWeb = linkListTemplate.render(daysList, null)
+
+// output {
+//     //second value is the "current URL" which isn't relevant.
+//     text = 
+// }
 
 // index.pkl
 // birds = import*("birds/*.pkl")
@@ -11,7 +38,7 @@ import* "**/Day*.pkl" as dayModules
 //   ["birds/falcon.pkl"] = import("birds/falcon.pkl")
 // }
 
-daysMeta: List<Day.AOCDayMeta> = dayModules
+daysMeta: List<Day.AOCDayMeta> = days
     //converts "Mapping" dayModules to a "Map"
    .toMap()
    //.make List<Module> from the values (vs keys)
@@ -19,4 +46,4 @@ daysMeta: List<Day.AOCDayMeta> = dayModules
    //pull "meta" parameter only from module def
    .map((dayModule) -> dayModule.meta)
    //newest first
-   .sortBy((d) -> d.number).reverse()
+   //.sortBy((d) -> d.number).reverse()

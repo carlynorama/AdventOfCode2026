@@ -1,4 +1,5 @@
 import ".../templates/PageTemplate.pkl"
+import ".../days/DayIndex.pkl"
 
 indexPage: PageTemplate = new {
     title = "Advent of Code 2026 | Index"
@@ -8,5 +9,6 @@ indexPage: PageTemplate = new {
     <p> Entertaining myself this <a href="https://www.adventofcode.com">Advent of Code</a> by using pkl-lang to create a SSG based on the code repo.</p>
     <p> This is "hello world."</p>
     <p> See the <a href="https://github.com/carlynorama/AdventOfCode2026/">repo on GitHub</a>
+    \(DayIndex.forWeb)
     """
 }

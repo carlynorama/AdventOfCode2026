@@ -11,9 +11,10 @@ open class AOCDayMeta {
 }
 
 meta:AOCDayMeta
+paddedDay = ProjectMeta.pad(meta.number)
 
 code {
-   location = "\(ProjectMeta.projectFolder)/Sources/aoc2026/Days/Day\(ProjectMeta.pad(meta.number)).swift"
+   location = "\(ProjectMeta.projectFolder)/Sources/aoc2026/Days/Day\(paddedDay).swift"
    wholeFile = read("\(location)").text
 }
 
