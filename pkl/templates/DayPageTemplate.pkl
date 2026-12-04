@@ -7,19 +7,19 @@ stylesheet: String = "\(SiteMeta.baseURL)\(SiteMeta.stylesFolder)/main.css"
 
 function render(day: AOCDay): String = """
 <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="utf-8">
-      <!-- <base href="/\(SiteMeta.baseURL)/"> -->
-      <title>AdventOfCode 2026 | Day \(day.paddedDay)</title>
-      <link rel="stylesheet" href="\(stylesheet)">
-    </head>
-    <body>
-    <H1>Day \(day.meta.number): \(day.meta.title)</H1>
-    <pre><code class="language-swift">
-    \(day.code.wholeFile)
-    </code></pre>
-    </body>
-    </html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- <base href="/\(SiteMeta.baseURL)/"> -->
+    <title>AdventOfCode 2026 | Day \(day.paddedDay)</title>
+    <link rel="stylesheet" href="\(stylesheet)">
+</head>
+<body>
+<H1>Day \(day.meta.number): \(day.meta.title)</H1>
+<pre><code class="language-swift">
+\(day.code.wholeFile)
+</code></pre>
+</body>
+</html>
 """
 
