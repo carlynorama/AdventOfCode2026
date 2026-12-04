@@ -16,9 +16,9 @@ function render(day: AOCDay): String = """
     </head>
     <body>
     <H1>Day \(day.meta.number): \(day.meta.title)</H1>
-    <pre>
+    <pre><code class="language-swift">
     \(day.code.wholeFile)
-    </pre>
+    </code></pre>
     </body>
     </html>
 """
