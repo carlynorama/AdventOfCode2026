@@ -8,8 +8,8 @@ public enum DayPart {
 public typealias RunnableDayDayMeta = AOCDay.AOCDayMetaImpl
 
 public protocol RunnableDay {
-    func run(part:DayPart) async throws
+    static func run(part:DayPart) async throws
 
-    func partOne(data:String) async throws -> String 
-    func partTwo(data:String) async throws -> String
+    static func partOne(data:String) async throws -> String 
+    static func partTwo(data:String) async throws -> String
 }

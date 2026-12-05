@@ -1,5 +1,6 @@
-open module AOCDay
+module AOCDay
 import "AOCYear.pkl"
+import "AOCInput.pkl"
 import ".../ProjectMeta.pkl"
 
 typealias DayNum = Int(isBetween(0, AOCYear.last_day))
@@ -11,16 +12,18 @@ open class AOCDayMeta {
 }
 
 meta:AOCDayMeta
-paddedDay = ProjectMeta.pad(meta.number)
+hidden paddedDay = ProjectMeta.pad(meta.number)
 
-code {
+hidden code {
    location = "\(ProjectMeta.projectFolder)/Sources/aoc2026/Days/Day\(paddedDay).swift"
    wholeFile = read("\(location)").text
 }
 
-status {
+hidden status {
     partOneStarted = false
     partOneFinished = false
     partTwoStarted = false
     partTwoFinished = false
 }
+
+inputs:Listing<AOCInput>

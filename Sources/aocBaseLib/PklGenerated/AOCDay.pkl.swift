@@ -12,6 +12,37 @@ public protocol AOCDay_AOCDayMeta: PklRegisteredType, DynamicallyEquatable, Hash
 }
 
 extension AOCDay {
+    public struct Module: PklRegisteredType, Decodable, Hashable, Sendable {
+        public static let registeredIdentifier: String = "AOCDay"
+
+        public var meta: any AOCDayMeta
+
+        public var inputs: [AOCInput.Module]
+
+        public init(meta: any AOCDayMeta, inputs: [AOCInput.Module]) {
+            self.meta = meta
+            self.inputs = inputs
+        }
+
+        public static func ==(lhs: Module, rhs: Module) -> Bool {
+            lhs.meta.isDynamicallyEqual(to: rhs.meta)
+            && lhs.inputs == rhs.inputs
+        }
+
+        public func hash(into hasher: inout Hasher) {
+            hasher.combine(meta)
+            hasher.combine(inputs)
+        }
+
+        public init(from decoder: any Decoder) throws {
+            let dec = try decoder.container(keyedBy: PklCodingKey.self)
+            let meta = try dec.decode(PklSwift.PklAny.self, forKey: PklCodingKey(string: "meta"))
+                .value as! any AOCDayMeta
+            let inputs = try dec.decode([AOCInput.Module].self, forKey: PklCodingKey(string: "inputs"))
+            self = Module(meta: meta, inputs: inputs)
+        }
+    }
+
     public typealias AOCDayMeta = AOCDay_AOCDayMeta
 
     public struct AOCDayMetaImpl: AOCDayMeta {
@@ -27,31 +58,6 @@ extension AOCDay {
             self.number = number
             self.title = title
             self.url = url
-        }
-    }
-
-    public struct Module: PklRegisteredType, Decodable, Hashable, Sendable {
-        public static let registeredIdentifier: String = "AOCDay"
-
-        public var meta: any AOCDayMeta
-
-        public init(meta: any AOCDayMeta) {
-            self.meta = meta
-        }
-
-        public static func ==(lhs: Module, rhs: Module) -> Bool {
-            lhs.meta.isDynamicallyEqual(to: rhs.meta)
-        }
-
-        public func hash(into hasher: inout Hasher) {
-            hasher.combine(meta)
-        }
-
-        public init(from decoder: any Decoder) throws {
-            let dec = try decoder.container(keyedBy: PklCodingKey.self)
-            let meta = try dec.decode(PklSwift.PklAny.self, forKey: PklCodingKey(string: "meta"))
-                .value as! any AOCDayMeta
-            self = Module(meta: meta)
         }
     }
 

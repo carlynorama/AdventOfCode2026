@@ -1,0 +1,4 @@
+name:String
+location:String
+expected:String?
+content:String = read("\(location)").text

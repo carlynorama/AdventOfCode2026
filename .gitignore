@@ -8,4 +8,5 @@ DerivedData/
 .netrc
 
 scratch/
-input/
+realData.txt
+testData.txt

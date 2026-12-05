@@ -14,7 +14,8 @@ output {
     for (path, day in days) {
       //[path.replaceLast(".pkl", "/index.html")] //turns file name into directory
       //everything after the last / because index.html  
-      //#"[^/]+$"# would work with this call. 
+      //#"[^/]+$"# would work with this call b/c not a /style/
+      //https://regex101.com/r/rZgWbW/1
       [path.replaceLast(Regex(#"[^\/]+$"#), "index.html")]  {
         text = dayTemplate.render(day)
       }

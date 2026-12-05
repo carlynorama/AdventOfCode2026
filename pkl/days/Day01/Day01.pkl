@@ -1,9 +1,31 @@
 amends ".../aoc_config/AOCDay.pkl"
 import ".../ProjectMeta.pkl"
 
+
 meta {
     number = 1
     title = "Dusty Shed"   
+}
+
+inputs {
+  new { 
+    name = "testData_Part1"
+    //file://\(ProjectMeta.projectFolder)/pkl/days/Day\(paddedDay)/input/testData.txt
+    //file://\(ProjectMeta.projectFolder)/Inputs/Day\(paddedDay).txt
+    //location = "input/testData.txt"
+    location = "file://\(ProjectMeta.projectFolder)/pkl/days/Day01/input/testData.txt"
+    expected = "186276"
+  }
+  new { 
+    name = "realData"
+    location = "../days/Day01/input/realData.txt"
+    expected = null
+  }
+  new { 
+    name = "testData_Part2"
+    location = "file://\(ProjectMeta.projectFolder)/pkl/days/Day01/input/testData.txt"
+    expected = "193050"
+  }
 }
 
 

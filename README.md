@@ -31,5 +31,5 @@ running on the index creates both individual code and listing code.
 
 ```
 cd $THIS_PACKAGE_ROOT_DIRECTORY
-pkl run package://pkg.pkl-lang.org/pkl-swift/pkl.swift@0.10.0#/gen.pkl pkl/days/index.pkl -o Sources/aocBaseLib/PklGenerated/
+pkl run package://pkg.pkl-lang.org/pkl-swift/pkl.swift@0.10.0#/gen.pkl pkl/aoc_config/*.pkl -o Sources/aocBaseLib/PklGenerated/
 ```
